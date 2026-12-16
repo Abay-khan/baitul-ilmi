@@ -317,13 +317,17 @@ body {
       rgba(248, 246, 241, 0.5) 65%,
       rgba(248, 246, 241, 0.9) 75%,
       rgba(248, 246, 241, 0.95) 94%,
-      #f8f6f1 100%
+      rgba(248, 246, 241, 0.98) 95%
     ),
     url("img/Background-Hero1.jpeg");
   background-size: cover;
   background-position: center 65%;
   background-repeat: no-repeat;
   overflow: hidden;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  margin-bottom: -1px;
 }
 
 .hero .hero-text {
@@ -602,7 +606,7 @@ body {
     font-size: 1.1rem;
   }
 
-.hero {
+  .hero {
     min-height: calc(100svh - 64px);
     margin-top: 64px;
     padding: 35px 18px 40px;
