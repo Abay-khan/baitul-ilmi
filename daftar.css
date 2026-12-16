@@ -1,0 +1,252 @@
+:root {
+  --primary-color: #0d6e7a;
+  --secondary-color: #084c61;
+  --accent-color: #f4a300;
+  --background-color: #f8f6f1;
+  --text-color: #1f2937;
+  --highlight-color: #275a6a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f8f6f1; /* Menggunakan warna dasar bernuansa Baitul Ilmi */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Card Utama */
+.signup-card {
+  background: #ffffff;
+  padding: 40px 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+/* Brand Header */
+.brand-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.brand-text h2 {
+  font-size: 1.5rem;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.signup-card h3 {
+  font-size: 1.1rem;
+  color: #374151;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+/* Form Styling */
+.signup-form {
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #00a2ff;
+}
+
+.terms-text {
+  font-size: 0.75rem;
+  color: #6b7280;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.terms-text a {
+  color: #00a2ff;
+  text-decoration: none;
+}
+
+.terms-text a:hover {
+  text-decoration: underline;
+}
+
+/* Tombol Submit */
+.btn-signup {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  background-color: transparent;
+  color: var(--primary-color); /* <-- WARNA TEKS AWAL (#0d6e7a) */
+  border: 2px solid var(--primary-color); /* <-- WARNA BORDER AWAL */
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  z-index: 1;
+  transition: border-color 0.4s ease;
+}
+
+/* Background Pengisi yang Turun dari Atas */
+.btn-signup::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--primary-color); /* <-- WARNA BACKGROUND SAAT HOVER */
+  z-index: 1;
+  transition: top 0.4s ease;
+}
+
+/* Base Style Huruf */
+.btn-signup span {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  color: var(--primary-color); /* <-- WARNA HURUF AWAL */
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+  transition-delay: calc(0.04s * var(--i));
+}
+
+/* Saat Hover */
+.btn-signup:hover::before {
+  top: 0;
+}
+
+.btn-signup:hover span {
+  color: #ffffff; /* <-- WARNA HURUF SAAT HOVER (PUTIH) */
+  animation: jumpLetter 0.4s ease forwards;
+  animation-delay: calc(0.05s * var(--i));
+}
+
+/* Keyframe Lompatan Huruf */
+@keyframes jumpLetter {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px); /* Huruf terangkat ke atas */
+  }
+  100% {
+    transform: translateY(0); /* Huruf mendarat kembali */
+  }
+}
+
+/* Divider */
+.divider {
+  margin: 24px 0 16px 0;
+  position: relative;
+}
+
+.divider span {
+  font-size: 0.8rem;
+  color: #6b7280;
+  background: #ffffff;
+  padding: 0 10px;
+}
+
+/* Social Buttons */
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-social {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-social:hover {
+  background-color: #f9fafb;
+}
+
+.google-icon {
+  color: #ea4335;
+}
+
+.microsoft-icon {
+  color: #00a4ef;
+}
+
+/* Footer Card */
+.card-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f3f4f6;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.card-footer a {
+  color: #00a2ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.card-footer a:hover {
+  text-decoration: underline;
+}

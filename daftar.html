@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar - Musholla Baitul Ilmi</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome untuk Icon Sosmed (Google, Microsoft, dll) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- CSS khusus halaman daftar -->
+    <link rel="stylesheet" href="daftar.css" />
+  </head>
+  <body>
+    <div class="signup-container">
+      <!-- Card Pendaftaran Utama -->
+      <div class="signup-card">
+        <!-- Logo & Header -->
+        <a href="home.html" class="brand-header">
+          <img src="img/logo.png" alt="Logo Baitul Ilmi" class="brand-logo" />
+          <div class="brand-text">
+            <h2>Baitul Ilmi</h2>
+          </div>
+        </a>
+
+        <h3>Daftar Akun Baitul Ilmi</h3>
+
+        <!-- Form Email -->
+        <form action="#" class="signup-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Masukkan email Anda"
+              required
+            />
+          </div>
+
+          <p class="terms-text">
+            Dengan mendaftar, Anda menyetujui
+            <a href="#">Syarat & Ketentuan</a> serta
+            <a href="#">Kebijakan Privasi</a> kami.
+          </p>
+
+          <button type="submit" class="btn-signup">
+            <span style="--i: 1">D</span>
+            <span style="--i: 2">a</span>
+            <span style="--i: 3">f</span>
+            <span style="--i: 4">t</span>
+            <span style="--i: 5">a</span>
+            <span style="--i: 6">r</span>
+          </button>
+        </form>
+
+        <div class="divider">
+          <span>Atau lanjutkan dengan:</span>
+        </div>
+
+        <!-- Tombol Pilihan Oauth / Sosmed -->
+        <div class="social-login">
+          <button class="btn-social">
+            <i class="fab fa-google google-icon"></i>
+            <span>Google</span>
+          </button>
+
+          <button class="btn-social">
+            <i class="fab fa-microsoft microsoft-icon"></i>
+            <span>Microsoft</span>
+          </button>
+        </div>
+
+        <div class="card-footer">
+          <p>Sudah punya akun? <a href="#">Masuk/Log in</a></p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

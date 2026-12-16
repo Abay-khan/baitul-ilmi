@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Musholla Baitul Ilmi</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- My Style -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar start -->
+    <nav class="navbar">
+      <a href="#home" class="navbar-brand">
+        <img src="img/logo.png" alt="Logo Baitul Ilmi" class="navbar-logo" />
+
+        <div class="brand-text">
+          <span class="brand-subtitle">Dewan Kemakmuran Mushollah (DKM)</span>
+          <span class="brand-title">Baitul Ilmi</span>
+        </div>
+      </a>
+
+      <div class="navbar-right">
+        <a href="daftar.html" class="btn-get-started"> Get Started </a>
+
+        <!-- Hamburger -->
+        <div class="navbar-extra">
+          <a href="#" id="hamburger-menu">
+            <i data-feather="menu"></i>
+          </a>
+        </div>
+
+        <!-- Navigation Menu -->
+        <div class="navbar-nav">
+          <a href="#home">Beranda</a>
+          <a href="#jadwal-sholat">Jadwal Sholat</a>
+          <a href="#">Kegiatan</a>
+          <a href="#">Dokumentasi</a>
+          <a href="#">Jadwal Kegiatan</a>
+          <a href="#">Donasi</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </nav>
+    <div class="menu-overlay"></div>
+    <!-- Navbar end -->
+
+    <!-- Hero Section start -->
+    <section class="hero" id="home">
+      <!-- Kolom Kiri: Teks & Tombol -->
+
+      <!-- Kolom Kanan: Foto Kegiatan -->
+      <div class="hero-image">
+        <img src="img/Hero-home.png" alt="Kegiatan Santri Baitul Ilmi" />
+        <div class="hero-text">
+          <span class="badge">✨ DKM & TPA Baitul Ilmi</span>
+          <h1>Selamat Datang di Mushollah Baitul Ilmi</h1>
+          <h3>Membangun Iman, <span>Menumbuhkan Generasi Qur’ani.</span></h3>
+          <p>
+            Menjadi ruang ibadah, pendidikan Al-Qur’an, dan kebersamaan
+            masyarakat dalam menebarkan nilai-nilai Islam di kehidupan
+            sehari-hari.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#about" class="btn-get-started">Kenal Lebih Dekat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Hero Section end -->
+
+    <!-- Jadwal Sholat start -->
+    <section class="jadwal" id="jadwal-sholat">
+      <div class="jadwal-container">
+        <div class="jadwal-header">
+          <span class="badge">Waktu Ibadah</span>
+          <h2>Jadwal Sholat</h2>
+          <p>Waktu sholat hari ini untuk jamaah Musholla Baitul Ilmi.</p>
+        </div>
+
+        <div class="jadwal-board">
+          <div class="jadwal-top">
+            <div>
+              <p class="jadwal-tanggal" id="tanggal-masehi">
+                Memuat tanggal...
+              </p>
+              <p class="jadwal-hijri" id="tanggal-hijri"></p>
+            </div>
+            <label class="jadwal-lokasi" for="pilih-kota">
+              Kota
+              <select
+                id="pilih-kota"
+                aria-label="Pilih kota jadwal sholat"
+              ></select>
+            </label>
+          </div>
+
+          <div class="jadwal-countdown">
+            <span>Menuju waktu <strong id="sholat-berikutnya">—</strong></span>
+            <strong class="hitung-mundur" id="hitung-mundur">--:--:--</strong>
+          </div>
+
+          <div class="jadwal-grid" id="daftar-sholat" aria-live="polite"></div>
+
+          <div class="jadwal-extra">
+            <span>Imsak <strong id="waktu-imsak">—</strong></span>
+            <span>Terbit <strong id="waktu-terbit">—</strong></span>
+          </div>
+
+          <p class="jadwal-sumber" id="jadwal-status">
+            Perhitungan mengikuti metode Kementerian Agama RI.
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- Jadwal Sholat end -->
+
+    <!-- Feather Icons Script -->
+    <script>
+      feather.replace();
+    </script>
+
+    <!-- My Javascript -->
+    <script src="java.js"></script>
+  </body>
+</html>

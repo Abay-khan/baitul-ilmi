@@ -1,0 +1,686 @@
+:root {
+  --primary-color: #0d6e7a;
+  --secondary-color: #084c61;
+  --accent-color: #f4a300;
+  --background-color: #f8f6f1;
+  --text-color: #1f2937;
+  --highlight-color: #275a6a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden; /* Mencegah halaman melar ke kanan */
+}
+
+body {
+  font-family: "poppins", sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  width: 100%;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   NAVBAR
+   ========================================== */
+.navbar {
+  width: 100%;
+  padding: 1rem 5%;
+  background: rgba(
+    255,
+    255,
+    255,
+    0.8
+  ); /* Dibuat sedikit terang agar terlihat jelas */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  z-index: 9999;
+}
+
+/* Container Brand/Logo */
+.navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+}
+
+/* Logo */
+.navbar .navbar-brand .navbar-logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+/* Container Teks Brand */
+.navbar .navbar-brand .brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+/* Subtitle Brand */
+.navbar .navbar-brand .brand-text .brand-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+/* Title Brand */
+.navbar .navbar-brand .brand-text .brand-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.navbar .navbar-brand:hover {
+  cursor: pointer;
+}
+
+.navbar .navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* Tombol Get Started dengan Animasi Shine */
+.navbar .navbar-right .btn-get-started,
+.hero-buttons .btn-get-started {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #00a2ff;
+  border-radius: 20px;
+  text-decoration: none;
+  overflow: hidden; /* Mengunci kilatan di dalam tombol */
+  box-shadow: 0 4px 15px rgba(0, 162, 255, 0.3);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Efek Kilauan Melintas */
+.btn-get-started::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: shine 3s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -100%;
+  }
+  20% {
+    left: 200%;
+  }
+  100% {
+    left: 200%;
+  }
+}
+
+/* Animasi Jelly saat Hover */
+.btn-get-started:hover {
+  animation: jelly 0.6s ease;
+  box-shadow: 0 6px 20px rgba(0, 162, 255, 0.5);
+}
+
+@keyframes jelly {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.25, 0.75);
+  }
+  40% {
+    transform: scale(0.75, 1.25);
+  }
+  50% {
+    transform: scale(1.15, 0.85);
+  }
+  65% {
+    transform: scale(0.95, 1.05);
+  }
+  75% {
+    transform: scale(1.05, 0.95);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+/* ==========================================
+   NAVBAR NAVIGASI
+   ========================================== */
+.navbar .navbar-right .navbar-nav {
+  position: fixed;
+
+  top: 0;
+  right: 0;
+
+  width: 320px;
+  height: 100vh;
+
+  padding: 100px 30px 30px;
+
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  transform: translateX(100%);
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    transform 0.5s ease,
+    opacity 0.4s ease,
+    visibility 0.5s;
+
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.08);
+
+  z-index: 9998;
+}
+
+/* Menu aktif */
+
+.navbar .navbar-right .navbar-nav.active {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Link navigasi */
+
+.navbar .navbar-right .navbar-nav a {
+  display: block;
+
+  padding: 14px 10px;
+
+  font-weight: 600;
+  font-size: 1rem;
+
+  color: var(--text-color);
+
+  border-radius: 8px;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.navbar .navbar-right .navbar-nav a:hover {
+  color: var(--highlight-color);
+  background-color: rgba(13, 110, 122, 0.08);
+}
+
+.navbar-extra {
+  position: relative;
+  z-index: 10000;
+}
+
+.navbar-extra a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: var(--text-color);
+
+  border-radius: 50%;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.navbar-extra a:hover {
+  background-color: rgba(13, 110, 122, 0.1);
+}
+
+/* Overlay Hamburger */
+.menu-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+
+  z-index: 9997;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 128px 24px 72px;
+  gap: 32px;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 92px;
+  left: 50%;
+  width: min(720px, 92%);
+  height: 260px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(13, 110, 122, 0.14),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  width: min(100%, 740px);
+}
+
+.badge {
+  display: inline-block;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero-text h1 {
+  font-size: clamp(32px, 4.8vw, 50px);
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.hero-text h3 {
+  font-size: clamp(18px, 2.2vw, 24px);
+  font-weight: 600;
+  color: var(--primary-color);
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.hero-text h3 span {
+  color: #b86e00;
+}
+
+.hero-text p {
+  max-width: 62ch;
+  margin: 0 auto 26px;
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.75;
+}
+
+.hero-buttons .btn-get-started {
+  padding: 13px 30px;
+  font-size: 15px;
+  border-radius: 999px;
+}
+
+.hero-image {
+  width: min(100%, 980px);
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 22px 46px rgba(8, 76, 97, 0.14);
+}
+
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 46vw, 460px);
+  object-fit: cover;
+  object-position: center 32%;
+  border-radius: 20px;
+}
+
+/* ==========================================
+  ABOUT SECTION
+   ========================================== */
+.about {
+  padding: 100px 20px;
+}
+
+.about .container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about h2 {
+  font-size: 28px;
+  color: #1e293b;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.about p {
+  text-align: justify;
+  font-size: 16px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   JADWAL SHOLAT
+   ========================================== */
+.jadwal {
+  padding: 20px 20px 100px;
+}
+
+.jadwal-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.jadwal-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.jadwal-header h2 {
+  font-size: 28px;
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.jadwal-header p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.jadwal-board {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 12px 30px rgba(13, 110, 122, 0.08);
+  border: 1px solid rgba(13, 110, 122, 0.08);
+}
+
+.jadwal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.jadwal-tanggal {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.jadwal-hijri {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.jadwal-lokasi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.jadwal-lokasi select {
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(13, 110, 122, 0.2);
+  background: var(--background-color);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.jadwal-countdown {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, var(--secondary-color), var(--primary-color));
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.jadwal-countdown span {
+  font-size: 0.95rem;
+}
+
+.hitung-mundur {
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.jadwal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.kartu-sholat {
+  background: var(--background-color);
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: center;
+  border: 1px solid transparent;
+}
+
+.kartu-sholat .nama-sholat {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--highlight-color);
+  margin-bottom: 6px;
+}
+
+.kartu-sholat .waktu-sholat {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e293b;
+  font-variant-numeric: tabular-nums;
+}
+
+.kartu-sholat.lewat {
+  opacity: 0.55;
+}
+
+.kartu-sholat.berikutnya {
+  background: #fff7e6;
+  border-color: var(--accent-color);
+  box-shadow: 0 6px 16px rgba(244, 163, 0, 0.18);
+}
+
+.kartu-sholat.berikutnya .nama-sholat {
+  color: #b7791f;
+}
+
+.jadwal-extra {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 18px;
+  color: #64748b;
+  font-size: 0.92rem;
+}
+
+.jadwal-extra strong {
+  color: var(--secondary-color);
+  margin-left: 6px;
+}
+
+.jadwal-sumber {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN (TABLET & MOBILE)
+   ========================================== */
+
+/* Tablet / iPad (Maksimal 992px) */
+@media (max-width: 992px) {
+  .navbar {
+    padding: 0.8rem 3%;
+  }
+
+  .navbar .navbar-brand .navbar-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .navbar .navbar-brand .brand-text .brand-subtitle {
+    font-size: 0.75rem;
+  }
+
+  .navbar .navbar-brand .brand-text .brand-title {
+    font-size: 1.3rem;
+  }
+
+  .navbar .navbar-right .navbar-nav a {
+    margin: 0 0.4rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* Mobile / HP (Maksimal 768px) */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar .navbar-brand {
+    gap: 0.5rem;
+  }
+
+  .navbar .navbar-brand .navbar-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar .navbar-brand .brand-text .brand-subtitle {
+    font-size: 0.65rem;
+  }
+
+  .navbar .navbar-brand .brand-text .brand-title {
+    font-size: 1.1rem;
+  }
+
+  /* Menyembunyikan menu link biasa di HP agar navbar tidak berantakan */
+  .navbar .navbar-right .navbar-nav {
+    display: none;
+  }
+
+  .hero {
+    padding: 108px 16px 40px;
+    gap: 22px;
+  }
+
+  .hero-text h1 {
+    font-size: 30px;
+  }
+
+  .hero-image {
+    border-radius: 20px;
+  }
+
+  .hero-image img {
+    height: 230px;
+    border-radius: 14px;
+  }
+
+  .jadwal-top,
+  .jadwal-countdown {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .jadwal-board {
+    padding: 20px 16px;
+  }
+
+  .jadwal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .jadwal-grid .kartu-sholat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .hitung-mundur {
+    font-size: 1.4rem;
+  }
+}
