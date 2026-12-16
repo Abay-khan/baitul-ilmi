@@ -300,27 +300,16 @@ body {
 /* ==========================================
    HERO SECTION
    ========================================== */
-
-/* ==========================================
-   HERO SECTION
-   ========================================== */
-
-/* ==========================================
-   HERO SECTION
-   ========================================== */
-
 .hero {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  text-align: center;
-
   width: 100%;
   min-height: calc(100svh - 88px);
   margin-top: 88px;
   padding: 40px 24px 55px;
-
+  text-align: center;
   background-image:
     linear-gradient(
       to bottom,
@@ -330,45 +319,49 @@ body {
       rgba(248, 246, 241, 0.95) 94%,
       #f8f6f1 100%
     ),
-    url("img/Background-hero1.jpg");
-
+    url("img/Background-Hero1.jpeg");
   background-size: cover;
-  background-position: center center;
+  background-position: center 65%;
   background-repeat: no-repeat;
-
   overflow: hidden;
 }
 
-.hero-text {
-  position: relative;
-  z-index: 1;
-
-  width: min(100%, 900px);
-  margin: 0 auto;
+.hero .hero-text {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  width: min(92%, 1050px);
+  margin: 0;
+  text-align: center;
   color: var(--text-color);
 }
 
 .hero-text .badge {
+  display: inline-block;
+  margin-bottom: 5px;
+  padding: 6px 14px;
   background: rgba(255, 255, 255, 0.5);
   color: var(--secondary-color);
   border: 1px solid rgba(13, 110, 122, 0.4);
   border-radius: 30px;
-  padding: 8px 18px;
+  font-size: 13px;
 }
 
 .hero-text h1 {
-  font-size: clamp(30px, 4vw, 48px);
-  font-weight: 700;
+  margin-bottom: 7px;
   color: #1e293b;
-  line-height: 1.2;
-  margin-bottom: 12px;
+  font-size: clamp(30px, 3.2vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .hero-text h3 {
-  font-size: clamp(18px, 2vw, 24px);
-  font-weight: 600;
+  margin-bottom: 7px;
   color: var(--secondary-color);
-  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: 600;
 }
 
 .hero-text h3 span {
@@ -377,41 +370,15 @@ body {
 
 .hero-text p {
   max-width: 680px;
-  margin: 0 auto 24px;
-  font-size: 15px;
-  line-height: 1.8;
+  margin: 0 auto 12px;
   color: #374151;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .hero-buttons {
   display: flex;
   justify-content: center;
-}
-
-/* ==========================================
-  ABOUT SECTION
-   ========================================== */
-.about {
-  padding: 100px 20px;
-}
-
-.about .container {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.about h2 {
-  font-size: 28px;
-  color: #1e293b;
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.about p {
-  text-align: justify;
-  font-size: 16px;
-  color: #64748b;
-  line-height: 1.6;
 }
 
 /* ==========================================
@@ -635,12 +602,7 @@ body {
     font-size: 1.1rem;
   }
 
-  /* Menyembunyikan menu link biasa di HP agar navbar tidak berantakan */
-  .navbar .navbar-right .navbar-nav {
-    display: none;
-  }
-
-  .hero {
+.hero {
     min-height: calc(100svh - 64px);
     margin-top: 64px;
     padding: 35px 18px 40px;
