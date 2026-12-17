@@ -585,18 +585,44 @@
 
             <!-- Infaq & Rekening Card -->
             <div class="infaq-banner">
-              <div>
-                <span class="infaq-label"
-                  >Rekening Infaq &amp; Operasional</span
-                >
-                <p class="infaq-bank">Bank Syariah Indonesia (BSI)</p>
-                <p class="infaq-rek" id="nomor-rekening">7123 4567 89</p>
-                <p class="infaq-an">a.n. DKM Musholla Baitul Ilmi</p>
+              <div class="infaq-banner-header">
+                <span class="infaq-label">Rekening Infaq &amp; Operasional</span>
+                <p class="infaq-caption">
+                  Scan QRIS atau salin nomor rekening untuk berdonasi.
+                </p>
               </div>
-              <button type="button" class="btn-salin" id="btn-salin-rekening">
-                <i data-feather="copy"></i>
-                Salin Rekening
-              </button>
+              <img
+                src="img/rekening-infaq-blu-bca.jpeg"
+                alt="QRIS blu by BCA. Nomor rekening 0040 8508 8168 atas nama Nur Zain Pradana. Konfirmasi WhatsApp 0821 2565 2279."
+                class="infaq-reference-image"
+              />
+              <div class="infaq-banner-actions">
+                <button
+                  type="button"
+                  class="btn-salin"
+                  id="btn-salin-rekening"
+                  data-nomor-rekening="004085088168"
+                  aria-label="Salin nomor rekening 0040 8508 8168"
+                >
+                  <i data-feather="copy"></i>
+                  Salin Nomor Rekening
+                </button>
+                <a
+                  class="btn-konfirmasi-infaq"
+                  href="https://wa.me/6282125652279?text=Assalamu%27alaikum%2C%20saya%20ingin%20mengonfirmasi%20transfer%20infaq."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i data-feather="message-circle"></i>
+                  Konfirmasi via WhatsApp
+                </a>
+              </div>
+              <p
+                class="infaq-copy-status"
+                id="status-salin-rekening"
+                role="status"
+                aria-live="polite"
+              ></p>
             </div>
           </div>
 

@@ -321,7 +321,7 @@ const DATA_LAYANAN = {
     deskripsi:
       "Salurkan zakat, infaq, dan sedekah Anda untuk mendukung operasional Musholla Baitul Ilmi, TPA anak, serta santunan yatim & dhuafa.",
     info: [
-      "Transfer ke Bank Syariah Indonesia (BSI) No. Rek 7123 4567 89 a.n. DKM Musholla Baitul Ilmi.",
+      "Transfer ke blu by BCA No. Rek 0040 8508 8168 a.n. Nur Zain Pradana.",
       "Kotak amal dan penerimaan langsung tersedia di sekretariat musholla.",
       "Konfirmasi transfer melalui WhatsApp DKM atau formulir kontak untuk pencatatan amanah.",
     ],
@@ -482,34 +482,52 @@ document.addEventListener("keydown", function (e) {
 // ===============================
 
 const btnSalinRekening = document.querySelector("#btn-salin-rekening");
-const nomorRekeningEl = document.querySelector("#nomor-rekening");
+const statusSalinRekening = document.querySelector("#status-salin-rekening");
 
-if (btnSalinRekening && nomorRekeningEl) {
+if (btnSalinRekening && statusSalinRekening) {
+  let statusSalinTimeout;
+
   btnSalinRekening.addEventListener("click", async function () {
-    const teksRekening = nomorRekeningEl.textContent.replace(/\s+/g, "");
-    const labelAsli = btnSalinRekening.innerHTML;
-
     try {
+      const teksRekening = btnSalinRekening.dataset.nomorRekening;
+      if (!teksRekening) {
+        throw new Error("Nomor rekening untuk disalin belum tersedia.");
+      }
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(teksRekening);
       } else {
         const sementara = document.createElement("textarea");
         sementara.value = teksRekening;
+        sementara.setAttribute("readonly", "");
+        sementara.style.position = "fixed";
+        sementara.style.opacity = "0";
         document.body.appendChild(sementara);
-        sementara.select();
-        document.execCommand("copy");
-        document.body.removeChild(sementara);
+
+        let berhasilDisalin = false;
+        try {
+          sementara.select();
+          berhasilDisalin = document.execCommand("copy");
+        } finally {
+          sementara.remove();
+        }
+
+        if (!berhasilDisalin) {
+          throw new Error("Browser tidak mengizinkan penyalinan nomor rekening.");
+        }
       }
-      btnSalinRekening.textContent = "Tersalin!";
-      setTimeout(function () {
-        btnSalinRekening.innerHTML = labelAsli;
-      }, 2000);
-    } catch (err) {
-      btnSalinRekening.textContent = "7123456789";
-      setTimeout(function () {
-        btnSalinRekening.innerHTML = labelAsli;
-      }, 2500);
+
+      statusSalinRekening.textContent = "Nomor rekening berhasil disalin.";
+    } catch (error) {
+      console.error("Gagal menyalin nomor rekening:", error);
+      statusSalinRekening.textContent =
+        "Nomor rekening gagal disalin. Silakan coba lagi.";
     }
+
+    clearTimeout(statusSalinTimeout);
+    statusSalinTimeout = setTimeout(function () {
+      statusSalinRekening.textContent = "";
+    }, 3500);
   });
 }
 

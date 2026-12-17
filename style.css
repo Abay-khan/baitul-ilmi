@@ -1345,19 +1345,13 @@ body {
 }
 
 .infaq-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 20px 22px;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
   border-radius: 18px;
-  background: linear-gradient(
-    125deg,
-    var(--secondary-color),
-    var(--primary-color)
-  );
-  color: #ffffff;
-  box-shadow: 0 12px 26px rgba(8, 76, 97, 0.2);
+  background: #ffffff;
+  border: 1px solid rgba(13, 110, 122, 0.14);
+  box-shadow: 0 12px 26px rgba(8, 76, 97, 0.1);
 }
 
 .infaq-label {
@@ -1366,53 +1360,83 @@ body {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: #fde68a;
+  color: var(--secondary-color);
   margin-bottom: 4px;
 }
 
-.infaq-bank {
-  font-size: 14px;
-  font-weight: 500;
-  opacity: 0.92;
-}
-
-.infaq-rek {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  margin: 2px 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.infaq-an {
+.infaq-caption {
+  color: #64748b;
   font-size: 13px;
-  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.infaq-reference-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(13, 110, 122, 0.1);
+  border-radius: 12px;
+}
+
+.infaq-banner-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.btn-salin,
+.btn-konfirmasi-infaq {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 0;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-salin {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: var(--secondary-color);
+}
+
+.btn-konfirmasi-infaq {
+  background: #159447;
+}
+
+.btn-salin:hover,
+.btn-konfirmasi-infaq:hover {
   color: #ffffff;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease;
+  filter: brightness(1.08);
+  transform: translateY(-1px);
 }
 
-.btn-salin:hover {
-  background: rgba(255, 255, 255, 0.28);
-}
-
-.btn-salin svg {
+.btn-salin svg,
+.btn-konfirmasi-infaq svg {
   width: 15px;
   height: 15px;
+  flex-shrink: 0;
+}
+
+.infaq-copy-status {
+  margin: 0;
+  color: #167347;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.infaq-copy-status:empty {
+  display: none;
 }
 
 .hubungi-form-card {
@@ -2067,9 +2091,8 @@ body {
     grid-template-columns: 1fr;
   }
 
-  .infaq-banner {
-    flex-direction: column;
-    align-items: flex-start;
+  .infaq-banner-actions {
+    grid-template-columns: 1fr;
   }
 
   .kajian-note {
