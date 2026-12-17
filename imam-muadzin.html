@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imam &amp; Muadzin - Musholla Baitul Ilmi</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Shared Style -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar start -->
+    <nav class="navbar">
+      <a href="home.html" class="navbar-brand">
+        <img src="img/logo.png" alt="Logo Baitul Ilmi" class="navbar-logo" />
+        <div class="brand-text">
+          <span class="brand-subtitle">Dewan Kemakmuran Mushollah (DKM)</span>
+          <span class="brand-title">Baitul Ilmi</span>
+        </div>
+      </a>
+
+      <div class="navbar-right">
+        <a href="home.html?donasi=1#layanan-publik" class="btn-donasi">
+          <i data-feather="heart"></i>
+          <span>Donasi</span>
+        </a>
+
+        <div class="navbar-extra">
+          <a href="#" id="hamburger-menu" aria-label="Buka menu navigasi">
+            <i data-feather="menu"></i>
+          </a>
+        </div>
+
+        <div class="navbar-nav">
+          <a href="home.html">Beranda</a>
+          <div class="nav-dropdown">
+            <button
+              type="button"
+              class="nav-dropdown-toggle is-active"
+              aria-expanded="false"
+            >
+              <span>Tentang Kami</span>
+              <i data-feather="chevron-down"></i>
+            </button>
+            <div class="nav-dropdown-menu" hidden>
+              <a href="visi-misi.html">Visi &amp; Misi</a>
+              <a href="pimpinan.html">Pimpinan DKM</a>
+              <a href="imam-muadzin.html" class="is-active"
+                >Imam &amp; Muadzin</a
+              >
+            </div>
+          </div>
+          <div class="nav-dropdown">
+            <button
+              type="button"
+              class="nav-dropdown-toggle"
+              aria-expanded="false"
+            >
+              <span>Layanan Publik</span>
+              <i data-feather="chevron-down"></i>
+            </button>
+            <div class="nav-dropdown-menu" hidden>
+              <a href="home.html#jadwal-sholat">Jadwal Sholat</a>
+              <a href="home.html#layanan-publik">Layanan Publik</a>
+              <a href="home.html#jadwal-kajian">Jadwal Kajian</a>
+              <a href="home.html#hubungi">Hubungi Kami</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="menu-overlay"></div>
+    <!-- Navbar end -->
+
+    <!-- Page Hero start -->
+    <header class="page-hero">
+      <div class="page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="home.html">Beranda</a>
+          <span>/</span>
+          <span>Tentang Kami</span>
+          <span>/</span>
+          <span>Imam &amp; Muadzin</span>
+        </nav>
+
+        <span class="badge">Pelayan Ibadah</span>
+        <h1>Imam &amp; Muadzin Musholla</h1>
+        <p>
+          Daftar para imam rawatib dan muadzin yang menjaga syiar adzan serta
+          memimpin pelaksanaan sholat berjamaah lima waktu di Musholla Baitul
+          Ilmi.
+        </p>
+
+        <div class="tentang-subnav" aria-label="Navigasi Tentang Kami">
+          <a href="visi-misi.html" class="tentang-pill">
+            <i data-feather="target"></i>
+            Visi &amp; Misi
+          </a>
+          <a href="pimpinan.html" class="tentang-pill">
+            <i data-feather="users"></i>
+            Pimpinan DKM
+          </a>
+          <a href="imam-muadzin.html" class="tentang-pill active">
+            <i data-feather="mic"></i>
+            Imam &amp; Muadzin
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- Page Hero end -->
+
+    <!-- Daftar Imam start -->
+    <section class="tentang-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="badge">Imam Rawatib</span>
+          <h2>Daftar Imam Musholla Baitul Ilmi</h2>
+          <p>
+            Para ustadz dan tokoh masyarakat yang diamanahi memimpin sholat
+            fardhu berjamaah dan pembinaan bacaan Al-Qur’an.
+          </p>
+        </div>
+
+        <div class="petugas-grid">
+          <article class="petugas-card">
+            <div class="petugas-head">
+              <div class="petugas-avatar">I1</div>
+              <div>
+                <span class="petugas-role">Imam Rawatib Utama</span>
+                <h3>Ustadz Imam Rawatib I</h3>
+              </div>
+            </div>
+            <p class="petugas-desc">
+              Bertugas memimpin sholat berjamaah serta membina kelas talaqqi dan
+              Tahsinul Qur’an di Musholla Baitul Ilmi.
+            </p>
+            <div class="petugas-jadwal">
+              <i data-feather="clock"></i>
+              <span>Jadwal Utama: Maghrib &amp; Isya</span>
+            </div>
+          </article>
+
+          <article class="petugas-card">
+            <div class="petugas-head">
+              <div class="petugas-avatar">I2</div>
+              <div>
+                <span class="petugas-role">Imam Rawatib</span>
+                <h3>Ustadz Imam Rawatib II</h3>
+              </div>
+            </div>
+            <p class="petugas-desc">
+              Memimpin sholat Subuh berjamaah serta mengisi kuliah subuh dan
+              pembinaan keagamaan warga sekitar.
+            </p>
+            <div class="petugas-jadwal">
+              <i data-feather="clock"></i>
+              <span>Jadwal Utama: Subuh &amp; Dzuhur</span>
+            </div>
+          </article>
+
+          <article class="petugas-card">
+            <div class="petugas-head">
+              <div class="petugas-avatar">I3</div>
+              <div>
+                <span class="petugas-role">Imam Rawatib &amp; Badal</span>
+                <h3>Ustadz Imam Rawatib III</h3>
+              </div>
+            </div>
+            <p class="petugas-desc">
+              Bertugas pada waktu Ashar dan menjadi imam pengganti (badal) serta
+              memimpin pembacaan Yasin dan doa bersama.
+            </p>
+            <div class="petugas-jadwal">
+              <i data-feather="clock"></i>
+              <span>Jadwal Utama: Ashar &amp; Badal Harian</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Daftar Imam end -->
+
+    <!-- Daftar Muadzin start -->
+    <section class="tentang-section alt-bg">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="badge">Muadzin &amp; Bilal</span>
+          <h2>Daftar Muadzin Musholla Baitul Ilmi</h2>
+          <p>
+            Para muadzin yang setia mengumandangkan panggilan sholat dan menjaga
+            kesiapan perlengkapan ibadah berjamaah.
+          </p>
+        </div>
+
+        <div class="petugas-grid">
+          <article class="petugas-card">
+            <div class="petugas-head">
+              <div class="petugas-avatar is-muadzin">M1</div>
+              <div>
+                <span class="petugas-role is-muadzin">Muadzin Tetap</span>
+                <h3>Bapak / Saudara Muadzin I</h3>
+              </div>
+            </div>
+            <p class="petugas-desc">
+              Mengumandangkan adzan tepat waktu serta memastikan kesiapan
+              pengeras suara dan kerapian shaf sholat Subuh &amp; Dzuhur.
+            </p>
+            <div class="petugas-jadwal">
+              <i data-feather="clock"></i>
+              <span>Tugas Utama: Subuh &amp; Dzuhur</span>
+            </div>
+          </article>
+
+          <article class="petugas-card">
+            <div class="petugas-head">
+              <div class="petugas-avatar is-muadzin">M2</div>
+              <div>
+                <span class="petugas-role is-muadzin">Muadzin Tetap</span>
+                <h3>Bapak / Saudara Muadzin II</h3>
+              </div>
+            </div>
+            <p class="petugas-desc">
+              Mengumandangkan adzan Ashar, Maghrib, dan Isya serta membantu
+              pengaturan ketertiban santri TPA menjelang sholat berjamaah.
+            </p>
+            <div class="petugas-jadwal">
+              <i data-feather="clock"></i>
+              <span>Tugas Utama: Ashar, Maghrib &amp; Isya</span>
+            </div>
+          </article>
+
+          <article class="petugas-card">
+            <div class="petugas-head">
+              <div class="petugas-avatar is-muadzin">M3</div>
+              <div>
+                <span class="petugas-role is-muadzin">Muadzin Pengganti</span>
+                <h3>Saudara Muadzin Remaja</h3>
+              </div>
+            </div>
+            <p class="petugas-desc">
+              Kader muadzin dari kalangan remaja musholla yang bertugas secara
+              bergilir dan pada momentum hari besar Islam.
+            </p>
+            <div class="petugas-jadwal">
+              <i data-feather="clock"></i>
+              <span>Tugas: Piket Bergilir &amp; Akhir Pekan</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="page-cta-box">
+          <p>
+            Ingin melihat waktu sholat hari ini atau menghubungi pengurus DKM
+            terkait jadwal imam dan kegiatan ibadah?
+          </p>
+          <a href="home.html#jadwal-sholat" class="btn-page-cta">
+            Cek Jadwal Sholat Hari Ini
+            <i data-feather="arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+    <!-- Daftar Muadzin end -->
+
+    <!-- Footer start -->
+    <footer class="site-footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="home.html" class="footer-logo-wrap">
+              <img
+                src="img/logo.png"
+                alt="Logo Baitul Ilmi"
+                class="footer-logo"
+              />
+              <div>
+                <span class="footer-subtitle">DKM &amp; TPA</span>
+                <strong class="footer-title">Musholla Baitul Ilmi</strong>
+              </div>
+            </a>
+            <p class="footer-desc">
+              Pusat ibadah, pendidikan Al-Qur’an, dan pelayanan sosial umat yang
+              nyaman, terbuka, dan menumbuhkan generasi Qur’ani di tengah
+              masyarakat.
+            </p>
+            <div class="footer-socials" aria-label="Media sosial Baitul Ilmi">
+              <a
+                href="https://www.instagram.com/baitulilmi.id?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram Baitul Ilmi"
+              >
+                <i data-feather="instagram"></i>
+              </a>
+              <a
+                href="mailto:dkmbaitulilmiselangcau@gmail.com"
+                aria-label="Email Baitul Ilmi"
+              >
+                <i data-feather="mail"></i>
+              </a>
+              <a
+                href="https://wa.me/6282125652279"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp Baitul Ilmi"
+              >
+                <i data-feather="message-square"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4>Tentang Kami</h4>
+            <ul>
+              <li><a href="visi-misi.html">Visi &amp; Misi</a></li>
+              <li><a href="pimpinan.html">Pimpinan DKM</a></li>
+              <li><a href="imam-muadzin.html">Imam &amp; Muadzin</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Navigasi</h4>
+            <ul>
+              <li><a href="home.html">Beranda</a></li>
+              <li><a href="home.html#jadwal-sholat">Jadwal Sholat</a></li>
+              <li><a href="home.html#layanan-publik">Layanan Publik</a></li>
+              <li><a href="home.html#jadwal-kajian">Jadwal Kajian</a></li>
+              <li><a href="home.html#hubungi">Hubungi Kami</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Program &amp; Layanan</h4>
+            <ul>
+              <li>
+                <a href="home.html#jadwal-kajian">TPA Anak Baitul Ilmi</a>
+              </li>
+              <li>
+                <a href="home.html#jadwal-kajian">
+                  Kajian Umum &amp; Pengajian Shubuh
+                </a>
+              </li>
+              <li>
+                <a href="home.html#jadwal-kajian">Kajian Ibu Majelis Taklim</a>
+              </li>
+              <li>
+                <a href="home.html#layanan-publik"
+                  >Zakat, Infaq &amp; Sedekah</a
+                >
+              </li>
+              <li>
+                <a href="home.html#layanan-publik">Reservasi Ruang Musholla</a>
+              </li>
+              <li>
+                <a href="home.html#layanan-publik">Konsultasi &amp; Sosial</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Sekretariat DKM</h4>
+            <ul class="footer-contact-list">
+              <li>
+                <i data-feather="map-pin"></i>
+                <span
+                  >Jl. Kp. Selang Cau, RT.01/RW.13, Wanasari, Kec. Cibitung,
+                  Kabupaten Bekasi, Jawa Barat 17520</span
+                >
+              </li>
+              <li>
+                <i data-feather="phone"></i>
+                <span>+62 821-2565-2279</span>
+              </li>
+              <li>
+                <i data-feather="mail"></i>
+                <span>dkmbaitulilmiselangcau@gmail.com</span>
+              </li>
+              <li>
+                <i data-feather="clock"></i>
+                <span>Senin – Sabtu, 08.00 – 16.00 WIB</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 Dewan Kemakmuran Mushollah (DKM) Baitul Ilmi. Seluruh
+            hak cipta dilindungi.
+          </p>
+          <a href="#" class="back-to-top">
+            Kembali ke Atas
+            <i data-feather="arrow-up"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <!-- Footer end -->
+
+    <script>
+      feather.replace();
+    </script>
+    <script src="java.js"></script>
+  </body>
+</html>

@@ -36,6 +36,37 @@ navbarLinks.forEach(function (link) {
 });
 
 // ===============================
+// DROPDOWN TENTANG KAMI DI MENU
+// ===============================
+
+const navDropdownToggles = document.querySelectorAll(".nav-dropdown-toggle");
+
+navDropdownToggles.forEach(function (toggle) {
+  toggle.addEventListener("click", function (e) {
+    e.stopPropagation();
+    const parent = toggle.closest(".nav-dropdown");
+    const menu = parent ? parent.querySelector(".nav-dropdown-menu") : null;
+    if (!menu) return;
+
+    const akanBuka = menu.hidden;
+    menu.hidden = !akanBuka;
+    parent.classList.toggle("open", akanBuka);
+    toggle.setAttribute("aria-expanded", akanBuka ? "true" : "false");
+  });
+});
+
+document.addEventListener("click", function (e) {
+  if (e.target.closest(".nav-dropdown")) return;
+  document.querySelectorAll(".nav-dropdown.open").forEach(function (dropdown) {
+    const menu = dropdown.querySelector(".nav-dropdown-menu");
+    const toggle = dropdown.querySelector(".nav-dropdown-toggle");
+    if (menu) menu.hidden = true;
+    dropdown.classList.remove("open");
+    if (toggle) toggle.setAttribute("aria-expanded", "false");
+  });
+});
+
+// ===============================
 // JADWAL SHOLAT
 // ===============================
 
@@ -239,3 +270,299 @@ if (daftarSholatEl && pilihKotaEl) {
 
   setInterval(perbaruiHitungMundur, 1000);
 }
+
+// ===============================
+// FILTER JADWAL KAJIAN & TPA
+// ===============================
+
+const kajianTabs = document.querySelectorAll(".kajian-tab");
+const kajianCards = document.querySelectorAll(".kajian-card");
+
+if (kajianTabs.length && kajianCards.length) {
+  kajianTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const filter = tab.getAttribute("data-filter");
+
+      kajianTabs.forEach(function (item) {
+        const aktif = item === tab;
+        item.classList.toggle("active", aktif);
+        item.setAttribute("aria-selected", aktif ? "true" : "false");
+      });
+
+      kajianCards.forEach(function (card) {
+        const kategori = card.getAttribute("data-kategori");
+        const tampil = filter === "semua" || kategori === filter;
+        card.classList.toggle("hidden", !tampil);
+      });
+    });
+  });
+}
+
+// ===============================
+// MODAL DETAIL LAYANAN PUBLIK
+// ===============================
+
+const DATA_LAYANAN = {
+  reservasi: {
+    kategori: "Sekretariat DKM",
+    judul: "Reservasi Ruang & Kegiatan Musholla",
+    deskripsi:
+      "Jamaah dan warga sekitar dapat mengajukan peminjaman ruang utama atau serambi Musholla Baitul Ilmi untuk kegiatan positif dan syiar Islam.",
+    info: [
+      "Pengajuan dilakukan minimal 7 hari sebelum acara berlangsung.",
+      "Cocok untuk akad nikah sederhana, tasyakuran, pengajian keluarga, atau rapat warga.",
+      "Menjaga kebersihan, ketertiban, serta menyesuaikan jadwal sholat berjamaah.",
+    ],
+    topik: "Reservasi Ruang Musholla",
+  },
+  ziswaf: {
+    kategori: "ZISWAF Baitul Ilmi",
+    judul: "Zakat, Infaq, Sedekah & Wakaf",
+    deskripsi:
+      "Salurkan zakat, infaq, dan sedekah Anda untuk mendukung operasional Musholla Baitul Ilmi, TPA anak, serta santunan yatim & dhuafa.",
+    info: [
+      "Transfer ke Bank Syariah Indonesia (BSI) No. Rek 7123 4567 89 a.n. DKM Musholla Baitul Ilmi.",
+      "Kotak amal dan penerimaan langsung tersedia di sekretariat musholla.",
+      "Konfirmasi transfer melalui WhatsApp DKM atau formulir kontak untuk pencatatan amanah.",
+    ],
+    topik: "Zakat, Infaq & Sedekah",
+  },
+  tpa: {
+    kategori: "Pendidikan Al-Qur'an",
+    judul: "Pendaftaran Santri TPA Baitul Ilmi",
+    deskripsi:
+      "Program pembinaan baca tulis Al-Qur'an untuk anak-anak di Musholla Baitul Ilmi dengan pengajaran talaqqi, materi keislaman, dan tahsinul Qur'an.",
+    info: [
+      "Kelas Iqra: Senin – Kamis pukul 18.00 – 19.30 WIB (Ba'da Maghrib – Ba'da Isya) dengan pemberian materi & mengaji talaqqi.",
+      "Kelas Al-Qur'an: Senin – Jumat pukul 18.00 – 19.30 WIB (Senin–Kamis pemberian materi & mengaji talaqqi, Jumat khusus Tahsinul Qur'an).",
+      "Terbuka untuk pendaftaran santri baru melalui sekretariat atau formulir kontak.",
+    ],
+    topik: "Pendaftaran TPA Anak",
+  },
+  konsultasi: {
+    kategori: "Bimbingan Ibadah",
+    judul: "Konsultasi Agama & Tahsin Al-Qur'an",
+    deskripsi:
+      "Layanan pendampingan keagamaan dan perbaikan bacaan Al-Qur'an bagi jamaah bapak-bapak, ibu-ibu, maupun remaja masjid.",
+    info: [
+      "Konsultasi fiqih ibadah harian, keluarga, maupun persiapan ibadah.",
+      "Jadwal tatap muka dapat disesuaikan setelah waktu sholat Maghrib atau Isya.",
+      "Silakan ajukan topik konsultasi melalui formulir kontak untuk penjadwalan ustadz.",
+    ],
+    topik: "Konsultasi & Layanan Sosial",
+  },
+  sosial: {
+    kategori: "Layanan Sosial Umat",
+    judul: "Layanan Sosial & Kedukaan Warga",
+    deskripsi:
+      "DKM Baitul Ilmi membantu koordinasi warga untuk urusan kedukaan (fardhu kifayah), peminjaman perlengkapan jenazah, dan bantuan darurat.",
+    info: [
+      "Layanan koordinasi cepat tersedia setiap hari melalui nomor telepon/WhatsApp DKM.",
+      "Meliputi koordinasi pemulasaraan jenazah, takziah, dan pembacaan doa bersama.",
+      "Gratis untuk warga sekitar lingkungan Musholla Baitul Ilmi.",
+    ],
+    topik: "Konsultasi & Layanan Sosial",
+  },
+  kunjungan: {
+    kategori: "Kemitraan & Dakwah",
+    judul: "Kunjungan & Kerjasama Kegiatan",
+    deskripsi:
+      "Kami menyambut baik ajakan kolaborasi dari sekolah, kampus, komunitas dakwah, maupun majelis taklim sekitar.",
+    info: [
+      "Meliputi kegiatan bakti sosial, santunan, pesantren kilat, dan kajian bersama.",
+      "Pengajuan kerjasama dapat dikirim melalui email dkmbaitulilmiselangcau@gmail.com atau formulir kontak.",
+      "Tim DKM akan merespons maksimal dalam 1x24 jam kerja.",
+    ],
+    topik: "Lainnya",
+  },
+};
+
+const layananModal = document.querySelector("#layanan-modal");
+const layananModalBox = document.querySelector("#layanan-modal-box");
+const modalStandardBody = document.querySelector("#modal-standard-body");
+const modalZiswafBody = document.querySelector("#modal-ziswaf-body");
+const modalBackdrop = document.querySelector("#modal-backdrop");
+const modalCloseBtn = document.querySelector("#modal-close");
+const modalTutupBtn = document.querySelector("#modal-tutup-btn");
+const ziswafTutupBtn = document.querySelector("#ziswaf-tutup-btn");
+const ziswafFormLink = document.querySelector("#ziswaf-form-link");
+const modalHubungiBtn = document.querySelector("#modal-hubungi-btn");
+const topikPesanSelect = document.querySelector("#topik-pesan");
+
+function bukaModalLayanan(kode) {
+  if (!layananModal) return;
+
+  const isZiswaf = kode === "ziswaf";
+  if (layananModalBox) {
+    layananModalBox.classList.toggle("is-ziswaf", isZiswaf);
+  }
+  if (modalStandardBody) {
+    modalStandardBody.hidden = isZiswaf;
+  }
+  if (modalZiswafBody) {
+    modalZiswafBody.hidden = !isZiswaf;
+  }
+
+  if (!isZiswaf) {
+    const data = DATA_LAYANAN[kode];
+    if (!data) return;
+
+    document.querySelector("#modal-kategori").textContent = data.kategori;
+    document.querySelector("#modal-judul").textContent = data.judul;
+    document.querySelector("#modal-deskripsi").textContent = data.deskripsi;
+
+    const daftarEl = document.querySelector("#modal-daftar-info");
+    daftarEl.innerHTML = data.info
+      .map(function (item) {
+        return "<li>" + item + "</li>";
+      })
+      .join("");
+
+    modalHubungiBtn.setAttribute("data-topik", data.topik);
+  }
+
+  layananModal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+function tutupModalLayanan() {
+  if (!layananModal) return;
+  layananModal.hidden = true;
+  document.body.style.overflow = "";
+}
+
+document.querySelectorAll("[data-layanan]").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    bukaModalLayanan(btn.getAttribute("data-layanan"));
+  });
+});
+
+if (new URLSearchParams(window.location.search).get("donasi") === "1") {
+  bukaModalLayanan("ziswaf");
+}
+
+if (modalBackdrop) {
+  modalBackdrop.addEventListener("click", tutupModalLayanan);
+}
+if (modalCloseBtn) {
+  modalCloseBtn.addEventListener("click", tutupModalLayanan);
+}
+if (modalTutupBtn) {
+  modalTutupBtn.addEventListener("click", tutupModalLayanan);
+}
+if (ziswafTutupBtn) {
+  ziswafTutupBtn.addEventListener("click", tutupModalLayanan);
+}
+if (ziswafFormLink) {
+  ziswafFormLink.addEventListener("click", function () {
+    if (topikPesanSelect) {
+      topikPesanSelect.value = "Zakat, Infaq & Sedekah";
+    }
+    tutupModalLayanan();
+  });
+}
+if (modalHubungiBtn) {
+  modalHubungiBtn.addEventListener("click", function () {
+    const topik = modalHubungiBtn.getAttribute("data-topik");
+    if (topikPesanSelect && topik) {
+      topikPesanSelect.value = topik;
+    }
+    tutupModalLayanan();
+  });
+}
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && layananModal && !layananModal.hidden) {
+    tutupModalLayanan();
+  }
+});
+
+// ===============================
+// SALIN REKENING INFAQ
+// ===============================
+
+const btnSalinRekening = document.querySelector("#btn-salin-rekening");
+const nomorRekeningEl = document.querySelector("#nomor-rekening");
+
+if (btnSalinRekening && nomorRekeningEl) {
+  btnSalinRekening.addEventListener("click", async function () {
+    const teksRekening = nomorRekeningEl.textContent.replace(/\s+/g, "");
+    const labelAsli = btnSalinRekening.innerHTML;
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(teksRekening);
+      } else {
+        const sementara = document.createElement("textarea");
+        sementara.value = teksRekening;
+        document.body.appendChild(sementara);
+        sementara.select();
+        document.execCommand("copy");
+        document.body.removeChild(sementara);
+      }
+      btnSalinRekening.textContent = "Tersalin!";
+      setTimeout(function () {
+        btnSalinRekening.innerHTML = labelAsli;
+      }, 2000);
+    } catch (err) {
+      btnSalinRekening.textContent = "7123456789";
+      setTimeout(function () {
+        btnSalinRekening.innerHTML = labelAsli;
+      }, 2500);
+    }
+  });
+}
+
+// ===============================
+// FORM HUBUNGI KAMI
+// ===============================
+
+const formHubungi = document.querySelector("#form-hubungi");
+const formStatusEl = document.querySelector("#form-hubungi-status");
+
+if (formHubungi && formStatusEl) {
+  formHubungi.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const nama = document.querySelector("#nama-pengirim").value.trim();
+    const topik = document.querySelector("#topik-pesan").value;
+
+    formStatusEl.textContent =
+      "Terima kasih, " +
+      nama +
+      ". Pesan terkait \"" +
+      topik +
+      "\" telah tercatat dan siap diteruskan ke pengurus DKM Baitul Ilmi.";
+
+    formHubungi.reset();
+  });
+}
+
+// ===============================
+// EMAIL ADAPTIF (DESKTOP WEB / MOBILE APP)
+// ===============================
+
+function apakahPerangkatMobile() {
+  const ua = navigator.userAgent || "";
+  const isTouchIpad =
+    /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(
+    ua,
+  ) || isTouchIpad;
+}
+
+document.querySelectorAll('a[href^="mailto:"]').forEach(function (link) {
+  link.addEventListener("click", function (e) {
+    if (apakahPerangkatMobile()) return;
+
+    const href = link.getAttribute("href") || "";
+    const alamatEmail = href.replace(/^mailto:/i, "").split("?")[0].trim();
+    if (!alamatEmail) return;
+
+    e.preventDefault();
+    const urlGmail =
+      "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+      encodeURIComponent(alamatEmail);
+    window.open(urlGmail, "_blank", "noopener,noreferrer");
+  });
+});
