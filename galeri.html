@@ -7,6 +7,7 @@
       name="description"
       content="Dokumentasi kegiatan Musholla dan TPA Baitul Ilmi."
     />
+    <link rel="icon" href="img/logo.png" type="image/png" />
     <title>Galeri Kegiatan - Musholla Baitul Ilmi</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,6 +20,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
     <nav class="navbar">
       <a href="index.html" class="navbar-brand">
         <img src="img/logo.png" alt="Logo Baitul Ilmi" class="navbar-logo" />
@@ -34,11 +36,17 @@
           <span>Donasi</span>
         </a>
         <div class="navbar-extra">
-          <a href="#" id="hamburger-menu" aria-label="Buka menu navigasi">
+          <button
+            type="button"
+            id="hamburger-menu"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="navbar-nav"
+          >
             <i data-feather="menu"></i>
-          </a>
+          </button>
         </div>
-        <div class="navbar-nav">
+        <div class="navbar-nav" id="navbar-nav">
           <a href="index.html">Beranda</a>
           <div class="nav-dropdown">
             <button
@@ -118,7 +126,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="tentang-section galeri-section">
         <div class="section-container">
           <div class="section-header">
@@ -137,7 +145,9 @@
                 href="img/Hero-home.png"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Buka foto kegiatan TPA ukuran penuh"
+                data-lightbox="true"
+                data-lightbox-title="Kebersamaan Santri TPA — Menyambut Tahun Baru Islam"
+                aria-label="Perbesar foto kegiatan TPA"
               >
                 <img
                   src="img/Hero-home.png"

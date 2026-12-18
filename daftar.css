@@ -14,6 +14,11 @@
   font-family: "Poppins", sans-serif;
 }
 
+:focus-visible {
+  outline: 3px solid rgba(244, 163, 0, 0.85);
+  outline-offset: 2px;
+}
+
 body {
   background:
     radial-gradient(circle at 12% 18%, rgba(13, 110, 122, 0.1), transparent 28%),
@@ -24,21 +29,38 @@ body {
   justify-content: center;
   align-items: center;
   padding: 20px;
+  color: var(--text-color);
 }
 
 .signup-container {
   width: 100%;
-  max-width: 420px;
+  max-width: 440px;
 }
 
 /* Card Utama */
 .signup-card {
   background: #ffffff;
-  padding: 40px 32px;
+  padding: 34px 32px 36px;
   border: 1px solid rgba(8, 76, 97, 0.1);
   border-radius: 24px;
   box-shadow: 0 20px 56px rgba(8, 76, 97, 0.12);
   text-align: center;
+}
+
+.back-home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.back-home-link:hover {
+  color: var(--primary-color);
 }
 
 /* Brand Header */
@@ -48,7 +70,7 @@ body {
   justify-content: center;
   gap: 10px;
   text-decoration: none;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .brand-logo {
@@ -67,7 +89,7 @@ body {
   font-size: 1.1rem;
   color: #334155;
   font-weight: 600;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
 /* Form Styling */
@@ -76,7 +98,11 @@ body {
 }
 
 .form-group {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.form-group[hidden] {
+  display: none;
 }
 
 .form-group label {
@@ -94,7 +120,9 @@ body {
   border: 1px solid rgba(8, 76, 97, 0.2);
   border-radius: 12px;
   outline: none;
-  transition: border-color 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .form-group input:focus {
@@ -102,19 +130,64 @@ body {
   box-shadow: 0 0 0 3px rgba(13, 110, 122, 0.12);
 }
 
-.terms-text {
-  font-size: 0.75rem;
-  color: #6b7280;
-  line-height: 1.4;
-  margin-bottom: 20px;
+.password-wrap {
+  position: relative;
 }
 
-.terms-text a {
+.password-wrap input {
+  padding-right: 42px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-password:hover {
   color: var(--primary-color);
+  background: rgba(13, 110, 122, 0.08);
+}
+
+.terms-text {
+  font-size: 0.76rem;
+  color: #6b7280;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.terms-text[hidden] {
+  display: none;
+}
+
+.inline-link-btn {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--primary-color);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  cursor: pointer;
   text-decoration: none;
 }
 
-.terms-text a:hover {
+.inline-link-btn.is-strong {
+  font-weight: 600;
+}
+
+.inline-link-btn:hover {
   text-decoration: underline;
 }
 
@@ -124,7 +197,7 @@ body {
   width: 100%;
   padding: 12px;
   background-color: transparent;
-  color: var(--primary-color); /* <-- WARNA TEKS AWAL (#0d6e7a) */
+  color: var(--primary-color);
   border: 2px solid var(--primary-color);
   border-radius: 12px;
   font-size: 0.95rem;
@@ -175,7 +248,6 @@ body {
   animation-delay: calc(0.05s * var(--i));
 }
 
-/* Keyframe Lompatan Huruf */
 @keyframes jumpLetter {
   0% {
     transform: translateY(0);
@@ -188,9 +260,52 @@ body {
   }
 }
 
+.auth-status:empty {
+  display: none;
+}
+
+.auth-status-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f0fdfa;
+  border: 1px solid rgba(13, 110, 122, 0.25);
+  color: #0f4c5c;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.auth-status-box.is-error {
+  background: #fef2f2;
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #991b1b;
+}
+
+.auth-status-actions {
+  margin-top: 10px;
+}
+
+.auth-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #159447;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+.auth-wa-btn:hover {
+  filter: brightness(1.08);
+}
+
 /* Divider */
 .divider {
-  margin: 24px 0 16px 0;
+  margin: 22px 0 16px;
   position: relative;
 }
 
@@ -244,26 +359,98 @@ body {
 
 /* Footer Card */
 .card-footer {
-  margin-top: 24px;
+  margin-top: 22px;
   padding-top: 16px;
   border-top: 1px solid #f3f4f6;
   font-size: 0.85rem;
   color: #6b7280;
 }
 
-.card-footer a {
-  color: var(--primary-color);
-  text-decoration: none;
-  font-weight: 600;
+/* Legal Modal */
+.info-modal[hidden] {
+  display: none;
 }
 
-.card-footer a:hover {
-  text-decoration: underline;
+.info-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.info-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.info-modal-box {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 24px 56px rgba(15, 23, 42, 0.22);
+}
+
+.info-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.info-modal-box h4 {
+  font-size: 1.05rem;
+  color: var(--secondary-color);
+  margin-bottom: 10px;
+}
+
+.info-modal-box p {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.info-modal-ok {
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 @media (max-width: 480px) {
   .signup-card {
-    padding: 32px 22px;
+    padding: 28px 20px;
     border-radius: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

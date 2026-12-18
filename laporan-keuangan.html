@@ -7,6 +7,7 @@
       name="description"
       content="Laporan kas Musholla Baitul Ilmi bulan November 2026."
     />
+    <link rel="icon" href="img/logo.png" type="image/png" />
     <title>Laporan Keuangan - Musholla Baitul Ilmi</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,6 +20,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
     <nav class="navbar">
       <a href="index.html" class="navbar-brand">
         <img src="img/logo.png" alt="Logo Baitul Ilmi" class="navbar-logo" />
@@ -34,11 +36,17 @@
           <span>Donasi</span>
         </a>
         <div class="navbar-extra">
-          <a href="#" id="hamburger-menu" aria-label="Buka menu navigasi">
+          <button
+            type="button"
+            id="hamburger-menu"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="navbar-nav"
+          >
             <i data-feather="menu"></i>
-          </a>
+          </button>
         </div>
-        <div class="navbar-nav">
+        <div class="navbar-nav" id="navbar-nav">
           <a href="index.html">Beranda</a>
           <div class="nav-dropdown">
             <button
@@ -118,7 +126,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="tentang-section laporan-section">
         <div class="section-container">
           <div class="section-header">
@@ -136,7 +144,9 @@
               href="img/laporan-kas-november-2026.jpg"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Buka gambar laporan kas November 2026 ukuran penuh"
+              data-lightbox="true"
+              data-lightbox-title="Laporan Kas Musholla Baitul Ilmi — November 2026"
+              aria-label="Perbesar gambar laporan kas November 2026"
             >
               <img
                 class="laporan-image"
@@ -147,6 +157,16 @@
             <figcaption>
               Laporan kas Musholla Baitul Ilmi — November 2026
             </figcaption>
+            <div class="laporan-actions">
+              <a
+                href="img/laporan-kas-november-2026.jpg"
+                download="Laporan-Kas-Musholla-Baitul-Ilmi-November-2026.jpg"
+                class="btn-download-doc"
+              >
+                <i data-feather="download"></i>
+                Unduh Gambar Laporan
+              </a>
+            </div>
           </figure>
 
           <div class="laporan-note">

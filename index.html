@@ -3,6 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Website resmi DKM & TPA Musholla Baitul Ilmi Kp. Selang Cau, Cibitung, Bekasi. Jadwal sholat, layanan jamaah, jadwal kajian & TPA, laporan keuangan, dan galeri kegiatan."
+    />
+    <link rel="icon" href="img/logo.png" type="image/png" />
     <title>Musholla Baitul Ilmi</title>
 
     <!-- Fonts -->
@@ -20,6 +25,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
     <!-- Navbar start -->
     <nav class="navbar">
       <a href="#home" class="navbar-brand">
@@ -39,14 +45,20 @@
 
         <!-- Hamburger -->
         <div class="navbar-extra">
-          <a href="#" id="hamburger-menu">
+          <button
+            type="button"
+            id="hamburger-menu"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="navbar-nav"
+          >
             <i data-feather="menu"></i>
-          </a>
+          </button>
         </div>
 
         <!-- Navigation Menu -->
-        <div class="navbar-nav">
-          <a href="#home">Beranda</a>
+        <div class="navbar-nav" id="navbar-nav">
+          <a href="#home" class="is-active">Beranda</a>
           <div class="nav-dropdown">
             <button
               type="button"
@@ -98,6 +110,7 @@
     <div class="menu-overlay"></div>
     <!-- Navbar end -->
 
+    <main id="main-content">
     <!-- Hero Section start -->
     <section class="hero" id="home">
       <div class="hero-text">
@@ -118,6 +131,10 @@
         <div class="hero-buttons">
           <a href="#layanan-publik" class="btn-get-started">
             Layanan Musholla
+          </a>
+          <a href="#jadwal-sholat" class="btn-hero-secondary">
+            <i data-feather="clock"></i>
+            Jadwal Sholat
           </a>
         </div>
       </div>
@@ -377,6 +394,14 @@
                 <span>Serambi Musholla</span>
               </li>
             </ul>
+            <a
+              href="#hubungi"
+              class="kajian-cta"
+              data-pilih-topik="Pendaftaran TPA Anak"
+            >
+              Daftar Kelas Iqra
+              <i data-feather="arrow-right"></i>
+            </a>
           </article>
 
           <!-- TPA 2: Al-Qur'an -->
@@ -406,6 +431,14 @@
                 <span>Serambi Musholla</span>
               </li>
             </ul>
+            <a
+              href="#hubungi"
+              class="kajian-cta"
+              data-pilih-topik="Pendaftaran TPA Anak"
+            >
+              Daftar Kelas Al-Qur’an
+              <i data-feather="arrow-right"></i>
+            </a>
           </article>
 
           <!-- Kajian Umum 1 -->
@@ -432,6 +465,14 @@
                 <span>Serambi Depan Musholla</span>
               </li>
             </ul>
+            <a
+              href="#hubungi"
+              class="kajian-cta"
+              data-pilih-topik="Informasi Kajian Umum / Majelis Taklim"
+            >
+              Tanya Info Kajian
+              <i data-feather="arrow-right"></i>
+            </a>
           </article>
 
           <!-- Kajian Umum 2: Pengajian Shubuh -->
@@ -463,6 +504,14 @@
                 <span>Ruang Utama Musholla</span>
               </li>
             </ul>
+            <a
+              href="#hubungi"
+              class="kajian-cta"
+              data-pilih-topik="Informasi Kajian Umum / Majelis Taklim"
+            >
+              Tanya Info Kajian
+              <i data-feather="arrow-right"></i>
+            </a>
           </article>
 
           <!-- Kajian Ibu Majelis Taklim -->
@@ -493,6 +542,14 @@
                 <span>Serambi Musholla</span>
               </li>
             </ul>
+            <a
+              href="#hubungi"
+              class="kajian-cta"
+              data-pilih-topik="Informasi Kajian Umum / Majelis Taklim"
+            >
+              Gabung Majelis Taklim
+              <i data-feather="arrow-right"></i>
+            </a>
           </article>
         </div>
 
@@ -675,7 +732,15 @@
                 src="img/rekening-infaq-blu-bca.jpeg"
                 alt="QRIS blu by BCA. Nomor rekening 0040 8508 8168 atas nama Nur Zain Pradana. Konfirmasi WhatsApp 0821 2565 2279."
                 class="infaq-reference-image"
+                loading="lazy"
               />
+              <div class="infaq-bank-summary">
+                <div>
+                  <span class="infaq-bank-name">blu by BCA</span>
+                  <strong class="infaq-bank-number">0040 8508 8168</strong>
+                </div>
+                <span class="infaq-bank-holder">a.n. Nur Zain Pradana</span>
+              </div>
               <div class="infaq-banner-actions">
                 <button
                   type="button"
@@ -783,20 +848,25 @@
 
               <button type="submit" class="btn-kirim-pesan">
                 <i data-feather="send"></i>
-                Kirim Pesan Sekarang
+                Kirim via WhatsApp DKM
               </button>
 
-              <p
+              <p class="form-helper-note">
+                Pesan Anda akan disiapkan otomatis untuk dikirim ke WhatsApp resmi pengurus DKM (+62 821-2565-2279).
+              </p>
+
+              <div
                 class="form-status"
                 id="form-hubungi-status"
                 aria-live="polite"
-              ></p>
+              ></div>
             </form>
           </div>
         </div>
       </div>
     </section>
     <!-- Hubungi Kami end -->
+    </main>
 
     <!-- Footer start -->
     <footer class="site-footer">
@@ -978,7 +1048,7 @@
               <span class="ziswaf-title-icon">
                 <i data-feather="heart"></i>
               </span>
-              <h3>Zakat, Infaq &amp; Sedekah</h3>
+              <h3 id="ziswaf-modal-judul">Zakat, Infaq &amp; Sedekah</h3>
             </div>
             <p class="ziswaf-subtitle">Scan QRIS di bawah ini</p>
           </div>
@@ -1000,6 +1070,26 @@
                 <i data-feather="download"></i>
                 Unduh Gambar QRIS
               </a>
+              <div class="ziswaf-rekening-box">
+                <span class="ziswaf-rekening-label">Transfer Rekening (blu by BCA)</span>
+                <strong class="ziswaf-rekening-num">0040 8508 8168</strong>
+                <span class="ziswaf-rekening-an">a.n. Nur Zain Pradana</span>
+                <button
+                  type="button"
+                  class="btn-salin-modal"
+                  id="btn-salin-rekening-modal"
+                  data-nomor-rekening="004085088168"
+                >
+                  <i data-feather="copy"></i>
+                  Salin No. Rekening
+                </button>
+                <span
+                  class="ziswaf-copy-feedback"
+                  id="status-salin-modal"
+                  role="status"
+                  aria-live="polite"
+                ></span>
+              </div>
             </div>
 
             <div class="ziswaf-info-panel">

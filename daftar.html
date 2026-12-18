@@ -1,8 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Pendaftaran dan akses akun jamaah Musholla Baitul Ilmi."
+    />
+    <link rel="icon" href="img/logo.png" type="image/png" />
     <title>Daftar - Musholla Baitul Ilmi</title>
 
     <!-- Google Fonts -->
@@ -23,9 +28,14 @@
     <link rel="stylesheet" href="daftar.css" />
   </head>
   <body>
-    <div class="signup-container">
+    <main class="signup-container">
       <!-- Card Pendaftaran Utama -->
       <div class="signup-card">
+        <a href="index.html" class="back-home-link">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          <span>Kembali ke Beranda</span>
+        </a>
+
         <!-- Logo & Header -->
         <a href="index.html" class="brand-header">
           <img src="img/logo.png" alt="Logo Baitul Ilmi" class="brand-logo" />
@@ -34,27 +44,68 @@
           </div>
         </a>
 
-        <h3>Daftar Akun Baitul Ilmi</h3>
+        <h3 id="auth-heading">Daftar Akun Baitul Ilmi</h3>
 
-        <!-- Form Email -->
-        <form action="#" class="signup-form">
+        <!-- Form -->
+        <form id="auth-form" class="signup-form" novalidate>
+          <div class="form-group" id="nama-group">
+            <label for="nama">Nama Lengkap</label>
+            <input
+              type="text"
+              id="nama"
+              name="nama"
+              placeholder="Masukkan nama lengkap Anda"
+              autocomplete="name"
+            />
+          </div>
+
           <div class="form-group">
             <label for="email">Email</label>
             <input
               type="email"
               id="email"
+              name="email"
               placeholder="Masukkan email Anda"
+              autocomplete="email"
               required
             />
           </div>
 
-          <p class="terms-text">
+          <div class="form-group">
+            <label for="password">Kata Sandi</label>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Minimal 6 karakter"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                id="toggle-password"
+                aria-label="Tampilkan kata sandi"
+              >
+                <i class="far fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <p class="terms-text" id="terms-block">
             Dengan mendaftar, Anda menyetujui
-            <a href="#">Syarat & Ketentuan</a> serta
-            <a href="#">Kebijakan Privasi</a> kami.
+            <button type="button" class="inline-link-btn" data-info="syarat">
+              Syarat &amp; Ketentuan
+            </button>
+            serta
+            <button type="button" class="inline-link-btn" data-info="privasi">
+              Kebijakan Privasi
+            </button>
+            kami.
           </p>
 
-          <button type="submit" class="btn-signup">
+          <button type="submit" class="btn-signup" id="btn-submit-auth">
             <span style="--i: 1">D</span>
             <span style="--i: 2">a</span>
             <span style="--i: 3">f</span>
@@ -62,6 +113,13 @@
             <span style="--i: 5">a</span>
             <span style="--i: 6">r</span>
           </button>
+
+          <div
+            class="auth-status"
+            id="auth-status"
+            role="status"
+            aria-live="polite"
+          ></div>
         </form>
 
         <div class="divider">
@@ -70,22 +128,251 @@
 
         <!-- Tombol Pilihan Oauth / Sosmed -->
         <div class="social-login">
-          <button class="btn-social">
-            <i class="fab fa-google google-icon"></i>
+          <button type="button" class="btn-social" data-provider="Google">
+            <i class="fab fa-google google-icon" aria-hidden="true"></i>
             <span>Google</span>
           </button>
 
-          <button class="btn-social">
-            <i class="fab fa-microsoft microsoft-icon"></i>
+          <button type="button" class="btn-social" data-provider="Microsoft">
+            <i class="fab fa-microsoft microsoft-icon" aria-hidden="true"></i>
             <span>Microsoft</span>
           </button>
         </div>
 
         <div class="card-footer">
-          <p>Sudah punya akun? <a href="#">Masuk/Log in</a></p>
+          <p id="auth-switch-text">
+            Sudah punya akun?
+            <button type="button" class="inline-link-btn is-strong" id="toggle-auth-mode">
+              Masuk/Log in
+            </button>
+          </p>
         </div>
       </div>
+    </main>
+
+    <!-- Modal Info Syarat & Privasi -->
+    <div
+      class="info-modal"
+      id="info-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="info-modal-title"
+      hidden
+    >
+      <div class="info-modal-backdrop" id="info-modal-backdrop"></div>
+      <div class="info-modal-box">
+        <button
+          type="button"
+          class="info-modal-close"
+          id="info-modal-close"
+          aria-label="Tutup informasi"
+        >
+          &times;
+        </button>
+        <h4 id="info-modal-title">Informasi</h4>
+        <p id="info-modal-body"></p>
+        <button type="button" class="info-modal-ok" id="info-modal-ok">
+          Mengerti
+        </button>
+      </div>
     </div>
+
+    <script>
+      (function () {
+        const authForm = document.querySelector("#auth-form");
+        const authHeading = document.querySelector("#auth-heading");
+        const namaGroup = document.querySelector("#nama-group");
+        const namaInput = document.querySelector("#nama");
+        const emailInput = document.querySelector("#email");
+        const passwordInput = document.querySelector("#password");
+        const togglePasswordBtn = document.querySelector("#toggle-password");
+        const termsBlock = document.querySelector("#terms-block");
+        const btnSubmitAuth = document.querySelector("#btn-submit-auth");
+        const authStatus = document.querySelector("#auth-status");
+        const authSwitchText = document.querySelector("#auth-switch-text");
+
+        const infoModal = document.querySelector("#info-modal");
+        const infoModalBackdrop = document.querySelector("#info-modal-backdrop");
+        const infoModalClose = document.querySelector("#info-modal-close");
+        const infoModalOk = document.querySelector("#info-modal-ok");
+        const infoModalTitle = document.querySelector("#info-modal-title");
+        const infoModalBody = document.querySelector("#info-modal-body");
+
+        const INFO_LEGAL = {
+          syarat: {
+            judul: "Syarat & Ketentuan",
+            isi: "Layanan akun jamaah digunakan untuk mendukung pendataan kegiatan, pendaftaran TPA, serta komunikasi resmi bersama DKM Musholla Baitul Ilmi dengan menjaga adab dan data pribadi masing-masing.",
+          },
+          privasi: {
+            judul: "Kebijakan Privasi",
+            isi: "Data yang Anda kirimkan hanya digunakan oleh pengurus DKM Musholla Baitul Ilmi untuk keperluan administrasi jamaah, TPA, atau konfirmasi layanan dan tidak dibagikan kepada pihak luar.",
+          },
+        };
+
+        let modeMasuk = false;
+        let fokusSebelumnya = null;
+
+        function setLabelTombolSubmit(teks) {
+          btnSubmitAuth.innerHTML = teks
+            .split("")
+            .map(function (huruf, idx) {
+              return (
+                '<span style="--i: ' + (idx + 1) + '">' + huruf + "</span>"
+              );
+            })
+            .join("");
+        }
+
+        function perbaruiModeAuth() {
+          authStatus.innerHTML = "";
+          if (modeMasuk) {
+            authHeading.textContent = "Masuk ke Akun Baitul Ilmi";
+            namaGroup.hidden = true;
+            termsBlock.hidden = true;
+            passwordInput.setAttribute("autocomplete", "current-password");
+            setLabelTombolSubmit("Masuk");
+            authSwitchText.innerHTML =
+              'Belum punya akun? <button type="button" class="inline-link-btn is-strong" id="toggle-auth-mode">Daftar sekarang</button>';
+          } else {
+            authHeading.textContent = "Daftar Akun Baitul Ilmi";
+            namaGroup.hidden = false;
+            termsBlock.hidden = false;
+            passwordInput.setAttribute("autocomplete", "new-password");
+            setLabelTombolSubmit("Daftar");
+            authSwitchText.innerHTML =
+              'Sudah punya akun? <button type="button" class="inline-link-btn is-strong" id="toggle-auth-mode">Masuk/Log in</button>';
+          }
+          document
+            .querySelector("#toggle-auth-mode")
+            .addEventListener("click", function () {
+              modeMasuk = !modeMasuk;
+              perbaruiModeAuth();
+            });
+        }
+
+        document
+          .querySelector("#toggle-auth-mode")
+          .addEventListener("click", function () {
+            modeMasuk = !modeMasuk;
+            perbaruiModeAuth();
+          });
+
+        togglePasswordBtn.addEventListener("click", function () {
+          const isPassword = passwordInput.type === "password";
+          passwordInput.type = isPassword ? "text" : "password";
+          togglePasswordBtn.setAttribute(
+            "aria-label",
+            isPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi",
+          );
+          togglePasswordBtn.innerHTML = isPassword
+            ? '<i class="far fa-eye-slash" aria-hidden="true"></i>'
+            : '<i class="far fa-eye" aria-hidden="true"></i>';
+        });
+
+        function tampilkanStatus(pesan, isError, waText) {
+          if (isError) {
+            authStatus.innerHTML =
+              '<div class="auth-status-box is-error">' + pesan + "</div>";
+            return;
+          }
+          const waUrl =
+            "https://wa.me/6282125652279?text=" + encodeURIComponent(waText);
+          authStatus.innerHTML =
+            '<div class="auth-status-box">' +
+            pesan +
+            '<div class="auth-status-actions">' +
+            '<a class="auth-wa-btn" href="' +
+            waUrl +
+            '" target="_blank" rel="noopener noreferrer">' +
+            '<i class="fab fa-whatsapp" aria-hidden="true"></i> Hubungi Sekretariat via WhatsApp' +
+            "</a>" +
+            "</div>" +
+            "</div>";
+        }
+
+        authForm.addEventListener("submit", function (e) {
+          e.preventDefault();
+          const nama = namaInput.value.trim();
+          const email = emailInput.value.trim();
+          const password = passwordInput.value;
+
+          if (!modeMasuk && nama.length < 2) {
+            tampilkanStatus("Mohon masukkan nama lengkap Anda.", true);
+            namaInput.focus();
+            return;
+          }
+
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            tampilkanStatus("Mohon masukkan alamat email yang valid.", true);
+            emailInput.focus();
+            return;
+          }
+
+          if (password.length < 6) {
+            tampilkanStatus("Kata sandi minimal 6 karakter.", true);
+            passwordInput.focus();
+            return;
+          }
+
+          const aksi = modeMasuk ? "login" : "pendaftaran akun";
+          const waText =
+            "Assalamu'alaikum Pengurus DKM Baitul Ilmi, saya ingin melakukan " +
+            aksi +
+            " jamaah.\n" +
+            (nama ? "Nama: " + nama + "\n" : "") +
+            "Email: " +
+            email;
+
+          tampilkanStatus(
+            "Sistem portal akun online sedang dalam persiapan. Untuk " +
+              aksi +
+              " atau pendaftaran santri/jamaah, silakan lanjutkan melalui WhatsApp resmi DKM.",
+            false,
+            waText,
+          );
+        });
+
+        document.querySelectorAll("[data-provider]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const provider = btn.getAttribute("data-provider");
+            tampilkanStatus(
+              "Masuk dengan " +
+                provider +
+                " belum diaktifkan pada portal statis ini. Anda dapat menghubungi sekretariat DKM secara langsung via WhatsApp.",
+              false,
+              "Assalamu'alaikum Pengurus DKM Baitul Ilmi, saya ingin informasi pendaftaran jamaah.",
+            );
+          });
+        });
+
+        function tutupInfoModal() {
+          infoModal.hidden = true;
+          if (fokusSebelumnya && typeof fokusSebelumnya.focus === "function") {
+            fokusSebelumnya.focus();
+          }
+        }
+
+        document.querySelectorAll("[data-info]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            const item = INFO_LEGAL[btn.getAttribute("data-info")];
+            if (!item) return;
+            infoModalTitle.textContent = item.judul;
+            infoModalBody.textContent = item.isi;
+            fokusSebelumnya = document.activeElement;
+            infoModal.hidden = false;
+            infoModalClose.focus();
+          });
+        });
+
+        infoModalBackdrop.addEventListener("click", tutupInfoModal);
+        infoModalClose.addEventListener("click", tutupInfoModal);
+        infoModalOk.addEventListener("click", tutupInfoModal);
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && !infoModal.hidden) {
+            tutupInfoModal();
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
-
